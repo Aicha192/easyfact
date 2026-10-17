@@ -59,13 +59,28 @@ export default function ResetPassword() {
       });
 
       navigate('/password-changed');
-    } catch (error) {
-      console.error(error);
+    
+} catch (error: any) {
+  console.error(error);
 
-      toast.error(
-        'Impossible de contacter le serveur. Veuillez réessayer.',
-      );
-    } finally {
+  const status = error?.response?.status;
+  const message = error?.response?.data?.message;
+
+  if (status === 400 || status === 401 || status === 404) {
+    toast.error(
+      'Ce lien de réinitialisation est invalide ou a déjà été utilisé. Veuillez demander un nouveau lien.',
+    );
+  } else if (message) {
+    toast.error(
+      Array.isArray(message) ? message.join(' ') : message,
+    );
+  } else {
+    toast.error(
+      'Impossible de contacter le serveur. Veuillez vérifier votre connexion et réessayer.',
+    );
+  }
+} finally {
+
       setIsLoading(false);
     }
   }
