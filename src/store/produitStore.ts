@@ -5,6 +5,7 @@ import type { Produit } from '../types/produit';
 
 interface ProduitStore {
   produits: Produit[];
+  clearProduits: () => void;
 
   setProduits: (produits: Produit[]) => void;
 
@@ -19,6 +20,10 @@ export const useProduitStore = create<ProduitStore>()(
   persist(
     (set) => ({
       produits: [],
+      clearProduits: () =>
+  set({
+    produits: [],
+  }),
       setProduits: (produits) =>
   set({
     produits,

@@ -7,6 +7,7 @@ import toast from 'react-hot-toast';
 import { useAuthStore } from '../../store/authStore';
 import { useNavigate } from 'react-router-dom';
 import { useNotificationStore } from '../../store/notificationStore';
+import { clearBusinessData } from '../../utils/clearBusinessData';
 
 export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
@@ -23,14 +24,19 @@ export default function Login() {
 
     try {
       const response = await api.post('/auth/login', {
-        email,
-        password,
-      });
+  email: email.trim(),
+  password,
+});
 
       const user = response.data.user;
 
-      toast.success(`Bienvenue ${user.nom} !`);
-      login(user, response.data.access_token);
+// Nettoyer les données de l'ancien compte
+clearBusinessData();
+
+// Enregistrer la nouvelle session
+login(user, response.data.access_token);
+
+toast.success(`Bienvenue ${user.nom} !`);
 
       addNotification({
         title: 'Connexion réussie',
@@ -40,9 +46,12 @@ export default function Login() {
       });
 
       navigate('/dashboard');
-    } catch (error) {
-      toast.error('Email ou mot de passe incorrect.');
-    }
+    } catch (error: any) {
+  console.error('Erreur de connexion :', error.response?.data || error.message);
+  toast.error(
+    error.response?.data?.message || 'Impossible de contacter le serveur.',
+  );
+}
   }
 
   return (

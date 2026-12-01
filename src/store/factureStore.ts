@@ -5,6 +5,7 @@ import type { Facture } from '../types/facture';
 
 interface FactureStore {
   factures: Facture[];
+  clearFactures: () => void;
 
    setFactures: (factures: Facture[]) => void;
 
@@ -21,10 +22,15 @@ export const useFactureStore = create<FactureStore>()(
   persist(
     (set) => ({
       factures: [],
+
+      clearFactures: () =>
+       set({
+         factures: [],
+        }),
       setFactures: (factures) =>
-  set({
-    factures,
-  }),
+        set({
+          factures,
+        }),
 
       addFacture: (facture) =>
         set((state) => ({

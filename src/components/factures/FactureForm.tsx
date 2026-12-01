@@ -89,13 +89,14 @@ dateEcheance: initialData?.dateEcheance
     defaultValues,
   });
 
-  useEffect(() => {
+  
+useEffect(() => {
   if (initialData) {
     reset({
       client: initialData.client,
       numero: initialData.numero,
-      dateEmission: initialData.dateEmission,
-      dateEcheance: initialData.dateEcheance,
+      dateEmission: formatInputDate(initialData.dateEmission),
+      dateEcheance: formatInputDate(initialData.dateEcheance),
       tva: initialData.tva,
       statut: initialData.statut,
       notes: initialData.notes ?? '',

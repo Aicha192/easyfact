@@ -11,6 +11,7 @@ import { Package } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
 import { useNavigate } from 'react-router-dom';
 import { UserCircle } from 'lucide-react';
+import { clearBusinessData } from '../../utils/clearBusinessData';
 
 const menus = [
   { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
@@ -34,11 +35,12 @@ export default function Sidebar({ isOpen = false, onClose }: SidebarProps) {
 
   const navigate = useNavigate();
 
-  function handleLogout() {
-    logout();
+ function handleLogout() {
+  clearBusinessData();
+  logout();
 
-    navigate('/login');
-  }
+  navigate('/login');
+}
 
   return (
     <aside

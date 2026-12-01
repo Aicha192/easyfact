@@ -5,6 +5,7 @@ import type { Proforma } from '../types/proforma';
 
 interface ProformaStore {
   proformas: Proforma[];
+  clearProformas: () => void;
 
   setProformas: (proformas: Proforma[]) => void;
 
@@ -21,6 +22,10 @@ export const useProformaStore = create<ProformaStore>()(
   persist(
     (set) => ({
      proformas: [],
+     clearProformas: () =>
+  set({
+    proformas: [],
+  }),
 
      setProformas: (proformas) =>
   set({

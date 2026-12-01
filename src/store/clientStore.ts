@@ -7,6 +7,7 @@ interface ClientStore {
   clients: Client[];
 
   setClients: (clients: Client[]) => void;
+  clearClients: () => void;
 
   addClient: (client: Client) => void;
 
@@ -19,6 +20,11 @@ export const useClientStore = create<ClientStore>()(
   persist(
     (set) => ({
       clients: [],
+
+      clearClients: () =>
+       set({
+         clients: [],
+        }),
 
       setClients: (clients) =>
         set({

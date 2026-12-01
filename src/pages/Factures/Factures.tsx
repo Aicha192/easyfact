@@ -133,7 +133,7 @@ export default function Factures() {
                   dateEmission: editingFacture.dateEmission,
                   dateEcheance: editingFacture.dateEcheance,
                   montantHT: editingFacture.montantHT,
-                  tva: 18,
+                  tva: editingFacture.tva,
                   statut: editingFacture.statut,
                   notes: editingFacture.notes ?? '',
                   items: editingFacture.items,
